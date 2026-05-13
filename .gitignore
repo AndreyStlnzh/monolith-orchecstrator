@@ -1,0 +1,10 @@
+__pycache__
+vid.svo
+.env
+.vscode
+.pytest_cache
+tests/*
+!tests/*.py
+ply
+net
+111.ply
