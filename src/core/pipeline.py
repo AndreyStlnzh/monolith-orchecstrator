@@ -35,10 +35,10 @@ class Pipeline:
 
         frame_data: FrameData = self.camera.get_frame_data()
 
-        # if not is_white(frame_data.image):
-        #     # Кадр белый - ничего нет
-        #     return
-        # print("Не белый кадр. Вероятно - поднос")
+        if not is_white(frame_data.image):
+            # Кадр белый - ничего нет
+            return
+        print("Не белый кадр. Вероятно - поднос")
         dishes: List[DishMaskData] = self.dish_segmentation.segmentate_image(frame_data.image)
         if len(dishes) == 0:
             print("No dishes detected")
